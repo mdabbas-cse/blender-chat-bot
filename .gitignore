@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.Python
+build/
+dist/
+eggs/
+.eggs/
+wheels/
+develop-eggs/
+downloads/
+lib/
+lib64/
+parts/
+sdist/
+var/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Project-specific excludes
+NETWORK-TROUBLESHOOTING.md
+
+# Docker
+.docker/
+
+# HuggingFace / model cache
+.cache/
+models/
+*.bin
+*.safetensors
+*.ot
+*.onnx
+
+# Gradio
+gradio_cached_examples/
+flagged/

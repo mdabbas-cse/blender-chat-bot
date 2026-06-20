@@ -1,0 +1,59 @@
+services:
+  chatbot:
+    # Build from Dockerfile in current directory
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    # Container name
+    container_name: ai-chatbot
+    
+    # Ports: host:container
+    ports:
+      - "7860:7860"
+    
+    # Environment variables
+    environment:
+      - PYTHONUNBUFFERED=1
+      - HF_HOME=/app/cache
+      - TRANSFORMERS_CACHE=/app/cache
+
+    # Volume mounts for persistence (optional)
+    volumes:
+      # Mount cache directory to persist downloaded models
+      - huggingface-cache:/app/cache
+      # Mount logs (optional)
+      - ./logs:/app/logs
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Resource limits (adjust based on your system)
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 4G
+        reservations:
+          cpus: '1'
+          memory: 2G
+    
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:7860').read()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+# Named volumes
+volumes:
+  huggingface-cache:
+    driver: local
