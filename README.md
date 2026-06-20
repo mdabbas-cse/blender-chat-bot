@@ -70,5 +70,4 @@ The first startup downloads the BlenderBot model (~800 MB). Subsequent starts us
 
 ## Troubleshooting
 
-See [NETWORK-TROUBLESHOOTING.md](NETWORK-TROUBLESHOOTING.md) for common network issues.
 See [DOCKER.md](DOCKER.md) for Docker-specific guidance.
